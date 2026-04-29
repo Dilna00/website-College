@@ -1,0 +1,55 @@
+.addon-courses {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #0d1b2a, #1b2a4a);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.addon-courses::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 25% 25%, rgba(201,168,76,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(201,168,76,0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+.addon-courses .section-title { color: white; }
+.addon-courses .section-subtitle { color: rgba(255,255,255,0.65); }
+
+.addon-courses .reveal-item {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+.addon-courses.visible .reveal-item { opacity: 1; transform: translateY(0); }
+
+.addon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+
+.addon-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+  overflow: hidden;
+}
+.addon-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.addon-card:hover::after { opacity: 1; }
+.addon-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.1); border-color: rgba(201,168,76,0.5); box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+
+.addon-icon { font-size: 3rem; margin-bottom: 0.8rem; display: block; transition: transform 0.3s; position: relative; z-index: 1; }
+.addon-card:hover .addon-icon { transform: scale(1.15) rotate(5deg); }
+.addon-card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.2rem; position: relative; z-index: 1; }
+.addon-full { font-size: 0.85rem; opacity: 0.7; margin-bottom: 0.6rem; position: relative; z-index: 1; }
+.addon-desc { font-size: 0.88rem; opacity: 0.8; line-height: 1.5; position: relative; z-index: 1; }

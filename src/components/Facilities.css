@@ -1,0 +1,39 @@
+.facilities { padding: 4rem 2rem; background: #fafafa; }
+
+.facilities .reveal-item {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  transition-delay: calc(var(--i, 0) * 0.08s);
+}
+.facilities.visible .reveal-item { opacity: 1; transform: translateY(0); }
+
+.facilities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+
+.facility-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  border: 1px solid #eee;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+  overflow: hidden;
+}
+.facility-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c9a84c, #d4af37);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.facility-card:hover::before { transform: scaleX(1); }
+.facility-card:hover { transform: translateY(-6px); border-color: #c9a84c; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+
+.facility-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; transition: transform 0.3s; }
+.facility-card:hover .facility-icon { transform: scale(1.2); }
+.facility-card h4 { font-size: 1rem; color: #0d1b2a; margin-bottom: 0.3rem; font-weight: 700; }
+.facility-card p { font-size: 0.8rem; color: #999; line-height: 1.4; }

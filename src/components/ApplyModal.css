@@ -1,0 +1,225 @@
+/* ═══ Modal Overlay ═══ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: overlayIn 0.3s ease;
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ═══ Panel ═══ */
+.modal-panel {
+  background: #fff;
+  border-radius: 20px;
+  width: 520px;
+  max-width: 94vw;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  animation: panelIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  padding: 2.5rem 2.5rem 2rem;
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Custom scrollbar */
+.modal-panel::-webkit-scrollbar { width: 5px; }
+.modal-panel::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 10px;
+}
+
+/* ═══ Close Button ═══ */
+.modal-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f5f5f5;
+  color: #999;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 2;
+}
+.modal-close:hover {
+  background: #eee;
+  color: #333;
+  transform: rotate(90deg);
+}
+
+/* ═══ Title ═══ */
+.modal-panel > h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0d1b2a;
+  margin: 0 0 0.3rem;
+}
+.modal-sub {
+  font-size: 0.88rem;
+  color: #999;
+  margin: 0 0 2rem;
+  font-weight: 400;
+}
+
+/* ═══ Form ═══ */
+.modal-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #444;
+  letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #333;
+  background: #fafafa;
+  outline: none;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #c9a84c;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.08);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #c0c0c0;
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ═══ Submit Button ═══ */
+.submit-btn {
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, #c9a84c, #d4af37);
+  color: #0d1b2a;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 18px rgba(201, 168, 76, 0.25);
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201, 168, 76, 0.35);
+}
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ═══ Success State ═══ */
+.success-msg {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.success-msg .success-icon {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+.success-msg h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0d1b2a;
+  margin: 0 0 0.5rem;
+}
+.success-msg p {
+  color: #888;
+  font-size: 0.95rem;
+  margin: 0 0 2rem;
+  line-height: 1.6;
+}
+.success-msg .btn-primary {
+  background: linear-gradient(135deg, #0d1b2a, #1b2a4a);
+  color: #fff;
+  padding: 0.75rem 2.5rem;
+  border-radius: 50px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.success-msg .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(13, 27, 42, 0.3);
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 600px) {
+  .modal-overlay { padding: 1rem; }
+  .modal-panel {
+    padding: 2rem 1.5rem 1.5rem;
+    border-radius: 16px;
+  }
+  .modal-panel > h2 { font-size: 1.3rem; }
+  .modal-panel form { gap: 1rem; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.7rem 0.85rem;
+  }
+}
